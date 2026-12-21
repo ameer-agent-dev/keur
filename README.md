@@ -1,8 +1,20 @@
+![keur](docs/banner.png)
+
 # keur
 
 Offline check for self-hosted n8n exports and Docker configs before client handoff, with signed audit receipts.
 
 Self-hosted n8n builds break in the same handful of ways after handoff: queue mode left on SQLite, Redis evicting BullMQ keys under load, unauthenticated webhooks left open after testing, hardcoded bearer tokens committed inside workflow JSON, or retired model IDs failing weeks later. `keur` catches those offline before you hand over the server and lets you sign the audit report with an Ed25519 receipt chain.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A["n8n Exports (JSON, Compose, .env)"] --> B["keur audit (12 offline rules + redaction)"]
+  B --> C["Table / JSON / MD / SARIF"]
+  B --> D["keur receipt create (Ed25519 + SHA-256 chain)"]
+  D --> E["keur receipt verify (offline)"]
+```
 
 ## Install
 
