@@ -1,0 +1,41 @@
+{
+  "name": "Order Sync",
+  "active": true,
+  "settings": {
+    "errorWorkflow": "wf-global-error-handler",
+    "executionTimeout": 300
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Order Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "path": "orders/sync",
+        "httpMethod": "POST",
+        "authentication": "headerAuth"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Summarize Order",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5.2-mini",
+          "mode": "list"
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "cred-1",
+          "name": "order_openai_prod"
+        }
+      }
+    }
+  ],
+  "connections": {}
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Risky Support Agent",
+  "active": true,
+  "settings": {},
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Public Hook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "path": "support/intake",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Legacy Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list"
+        }
+      }
+    },
+    {
+      "id": "3",
+      "name": "Direct API Call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "parameters": {
+        "url": "https://api.example.test/v1/tickets",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fixturetoken_1234567890abcdef1234"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {}
+}

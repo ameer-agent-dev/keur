@@ -1,0 +1,42 @@
+name: "keur n8n Audit"
+description: "Run offline audit checks on self-hosted n8n workflow exports and Docker configs"
+inputs:
+  workflows:
+    description: "Directory containing exported n8n workflow JSON files"
+    required: true
+  compose:
+    description: "Optional path to docker-compose.yml"
+    required: false
+    default: ""
+  env-file:
+    description: "Optional path to .env file"
+    required: false
+    default: ""
+  ram-mb:
+    description: "Optional host RAM in MB for queue OOM checks"
+    required: false
+    default: ""
+  mode:
+    description: "Audit mode: single-tenant or agency"
+    required: false
+    default: "single-tenant"
+  format:
+    description: "Output format: table, json, md, or sarif"
+    required: false
+    default: "table"
+  out:
+    description: "Optional output file path"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Run keur audit
+      shell: bash
+      run: |
+        ARGS=(audit --workflows "${{ inputs.workflows }}" --mode "${{ inputs.mode }}" --format "${{ inputs.format }}")
+        if [ -n "${{ inputs.compose }}" ]; then ARGS+=(--compose "${{ inputs.compose }}"); fi
+        if [ -n "${{ inputs.env-file }}" ]; then ARGS+=(--env "${{ inputs.env-file }}"); fi
+        if [ -n "${{ inputs.ram-mb }}" ]; then ARGS+=(--ram-mb "${{ inputs.ram-mb }}"); fi
+        if [ -n "${{ inputs.out }}" ]; then ARGS+=(--out "${{ inputs.out }}"); fi
+        npx --yes keur "${ARGS[@]}"

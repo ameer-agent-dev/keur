@@ -1,0 +1,47 @@
+{
+  "lastUpdated": "2026-12-20",
+  "models": [
+    {
+      "id": "gpt-5-mini",
+      "provider": "openai",
+      "eolDate": "2026-12-11",
+      "replacement": "gpt-5.2-mini"
+    },
+    {
+      "id": "gpt-4-0613",
+      "provider": "openai",
+      "eolDate": "2025-06-06",
+      "replacement": "gpt-4.1"
+    },
+    {
+      "id": "gpt-3.5-turbo-0125",
+      "provider": "openai",
+      "eolDate": "2026-03-01",
+      "replacement": "gpt-5.2-mini"
+    },
+    {
+      "id": "gpt-4.1-preview",
+      "provider": "openai",
+      "eolDate": "2027-01-10",
+      "replacement": "gpt-5.2"
+    },
+    {
+      "id": "mistral-small-2402",
+      "provider": "mistral",
+      "eolDate": "2026-09-30",
+      "replacement": "mistral-small-2506"
+    },
+    {
+      "id": "command-r-03-2024",
+      "provider": "cohere",
+      "eolDate": "2026-10-15",
+      "replacement": "command-a-03-2025"
+    },
+    {
+      "id": "llama-3.1-70b-instruct-legacy",
+      "provider": "meta",
+      "eolDate": "2027-01-05",
+      "replacement": "llama-3.3-70b-instruct"
+    }
+  ]
+}

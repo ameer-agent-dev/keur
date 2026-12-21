@@ -1,0 +1,43 @@
+{
+  "name": "keur",
+  "version": "0.1.0",
+  "description": "Offline check for self-hosted n8n exports and Docker configs before client handoff, with signed audit receipts.",
+  "type": "module",
+  "bin": {
+    "keur": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "data",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "Apache-2.0",
+  "author": "Ameer <https://github.com/ameer-agent-dev>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ameer-agent-dev/keur.git"
+  },
+  "homepage": "https://github.com/ameer-agent-dev/keur#readme",
+  "bugs": {
+    "url": "https://github.com/ameer-agent-dev/keur/issues"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "build": "node -e \"import('node:fs').then(f=>f.rmSync('dist',{recursive:true,force:true}))\" && tsc -p tsconfig.json && node -e \"import('node:fs').then(f=>f.chmodSync('dist/cli.js',0o755))\"",
+    "build:test": "node -e \"import('node:fs').then(f=>f.rmSync('.test-dist',{recursive:true,force:true}))\" && tsc -p tsconfig.test.json",
+    "test": "npm run build:test && node --test .test-dist/test/*.test.js"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

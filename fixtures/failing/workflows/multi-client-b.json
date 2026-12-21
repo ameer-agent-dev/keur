@@ -1,0 +1,27 @@
+{
+  "name": "Client B Sync",
+  "active": true,
+  "settings": {
+    "errorWorkflow": "wf-err",
+    "executionTimeout": 120
+  },
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Client B Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "parameters": {
+        "path": "/client-b/ingest",
+        "authentication": "headerAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "c-b",
+          "name": "clientB_crm"
+        }
+      }
+    }
+  ],
+  "connections": {}
+}
